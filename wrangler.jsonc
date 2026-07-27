@@ -13,8 +13,5 @@
     }
   ],
 
-  // 环境变量
-  "vars": {
-    "JWT_SECRET": "" // 部署时通过 wrangler secret put JWT_SECRET 设置
-  }
+  // 环境变量（JWT_SECRET 已通过 wrangler pages secret put 设置为 secret，不在此处配置）
 }

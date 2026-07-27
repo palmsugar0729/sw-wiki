@@ -18,8 +18,8 @@
 - [x] 后端路由类型修正（`Env` 接口替换 `any` 断言）
 
 ### 待完成
-- [ ] 数据库迁移（`migrations/0001_users.sql` 需要在 D1 执行）
-- [ ] 配置 wrangler.jsonc 的 `database_id` 和 `JWT_SECRET`
+- [x] 数据库迁移（`migrations/0001_users.sql` 需要在 D1 执行）
+- [x] 配置 wrangler.jsonc 的 `database_id` 和 `JWT_SECRET`
 - [ ] 接入邮件服务发送验证邮件（可选，当前自动验证）
 
 

@@ -179,3 +179,26 @@ Vue 3 + TypeScript + Vite + Pinia + Vue Router + marked + SCSS
 ### 修复的 Bug
 - `workers/crypto.ts`：`deriveKey()` 第四个参数 `extractable` 从 `false` 改为 `true`，修复注册时 `Attempt to export non-extractable HMAC key` 错误
 - `workers/auth.ts`：`handleLogout()` 中修复 `new Response(json(...))` 双层 Response 嵌套 → JSON 体变成 `[object Response]` 的问题
+
+## 2026-07-27 — 用户系统收尾 + 部署
+
+### 完成的工作
+
+- **D1 远程迁移**：`migrations/0001_users.sql` 在 Cloudflare D1 远程执行成功，`users` 表已创建
+- **JWT_SECRET 配置**：通过 `wrangler pages secret put JWT_SECRET` 设置为 Cloudflare Pages secret，本地不存明文
+- **wrangler.jsonc 修复**：移除 `vars.JWT_SECRET`（与 secret 冲突导致部署失败），保留 D1 绑定和 `compatibility_date`
+- **部署上线**：`npm run build` + `wrangler pages deploy dist` 成功，D1 绑定已生效
+- **数据隔离分析**：确认当前所有 wiki 内容为静态 JSON，用户间无数据冲突；认证层 JWT + HttpOnly cookie 工作正常
+- **needs_2.0.md 更新**：勾掉 D1 migration 和 wrangler 配置两项
+
+### 部署注意事项
+
+- `package.json` 新增 `db:users` / `db:sql` 脚本，方便直接查询线上 D1 用户数据
+- CORS 目前是 `*` + `credentials: true`，浏览器会拦截，后续需改为具体域名
+- 无登录限流，正式推广前可加
+
+### 下一步
+
+- 测试线上注册/登录/登出全流程
+- 考虑昵称登录（目前只支持邮箱登录）
+- 规划 3.0 用户生成内容功能

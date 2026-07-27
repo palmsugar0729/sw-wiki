@@ -30,9 +30,10 @@ metadata:
 
 1. `npx wrangler d1 create sw-wiki-db` → 拿到 database_id
 2. 把 database_id 填到 wrangler.jsonc 的 d1_databases[0].database_id
-3. `npx wrangler d1 execute sw-wiki-db --file=migrations/0001_users.sql`（建表）
-4. `npx wrangler secret put JWT_SECRET`（设置一个随机字符串作为 JWT 签名密钥）
-5. `npx wrangler pages deploy dist`（部署）
+3. `npx wrangler d1 execute sw-wiki-db --remote --file=migrations/0001_users.sql`（建表）
+4. `npx wrangler pages secret put JWT_SECRET --project-name sw-wiki`（Pages Functions 用 pages secret，不是 workers secret）
+5. **wrangler.jsonc 的 vars 里不能有 JWT_SECRET**，否则会和 secret 冲突导致部署失败
+6. `npx wrangler pages deploy dist`（部署）
 
 ### 状态
 
@@ -40,10 +41,11 @@ metadata:
 - [x] TypeScript 类型检查通过
 - [x] Vite build 通过
 - [x] D1 数据库 `sw-wiki-db` 已创建（remote）
-- [x] `migrations/0001_users.sql` 远程迁移完成
-- [x] `JWT_SECRET` 已设置（`npx wrangler pages secret put JWT_SECRET`）
-- [x] 已部署到 Cloudflare Pages 并测试通过（register / login / me / logout 全部 200）
+- [x] `migrations/0001_users.sql` 远程迁移完成（2026-07-27）
+- [x] `JWT_SECRET` 已通过 `wrangler pages secret put` 设置（2026-07-27）
+- [x] 已部署到 Cloudflare Pages，D1 绑定生效（2026-07-27）
 - [x] 修复 `deriveKey()` extractable bug + logout Response 嵌套 bug
+- [x] 修复 `vars.JWT_SECRET` 与 secret 冲突导致部署失败的问题
 - [ ] 邮箱验证邮件发送（当前自动验证，后续接入 MailChannels）
 
 **Why:** 用户登录注册系统是 needs_2.0.md 第 5 项需求。选 D1 因为全在 CF 免费额度内，且 D1 就是 SQLite，以后迁移到自己服务器时 SQL 和逻辑可以复用。

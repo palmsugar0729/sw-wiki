@@ -27,7 +27,7 @@ import charactersRaw from '@/data/CharaInfo.json'
 import { useRouter } from 'vue-router'
 import { getEntityImage, getInfoValue } from '@/utils/media'
 
-const characters = charactersRaw as Character[]
+const characters = charactersRaw as unknown as Character[]
 const router = useRouter()
 
 const goDetail = (id: string) => {

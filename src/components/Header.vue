@@ -41,7 +41,7 @@ import charactersRaw from "@/data/CharaInfo.json";
 import countriesRaw from "@/data/CountryInfo.json";
 import unitsRaw from "@/data/UnitInfo.json";
 
-const characters = charactersRaw as Character[]
+const characters = charactersRaw as unknown as Character[]
 const countries = countriesRaw as Country[]
 const units = unitsRaw as Unit[]
 

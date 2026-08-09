@@ -105,7 +105,7 @@ import ImageViewer from '@/components/ImageViewer.vue'
 import type { Character } from '@/types'
 
 /* 数据 */
-const characters = raw as Character[]
+const characters = raw as unknown as Character[]
 const route = useRoute()
 const { handleLinkClick } = useWikiLink()
 

@@ -24,7 +24,7 @@ export interface SearchGroup {
 /* =========================
    数据索引
 ========================= */
-const characters = charactersRaw as Character[]
+const characters = charactersRaw as unknown as Character[]
 const countries = countriesRaw as Country[]
 const units = unitsRaw as Unit[]
 

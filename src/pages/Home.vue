@@ -14,6 +14,7 @@
           <h3 class="headline">⚠︎ 公告</h3>
           <p>
             本wiki站还在建设中。<br />
+            目前用户系统还在建设中，请尽量不要注册！<br />
             若您有任何建议或意见，欢迎点击下方链接获取我们的联系方式。<br />
             若您愿意慷慨解囊捐助本站的运营，可点击下方链接，在此提前感谢您的大力相助！
           </p>
@@ -101,7 +102,7 @@ import { ref, computed } from 'vue'
 const router = useRouter()
 const { handleLinkClick } = useWikiLink()
 const news = newsRaw as News[]
-const characters = charaRaw as Character[]
+const characters = charaRaw as unknown as Character[]
 
 /* 热点新闻 */
 const displayNews = computed(() => {

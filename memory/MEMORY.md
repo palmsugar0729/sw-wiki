@@ -1,2 +1,3 @@
 - [技术栈](tech-stack.md) — Vue 3 + Vite + npm, Cloudflare Pages 部署
 - [认证系统](auth-system.md) — D1 + Workers 登录注册系统，已部署上线
+- [邮件验证方案](email-verification-plan.md) — 3.0 邮件验证功能设计，Resend + D1
